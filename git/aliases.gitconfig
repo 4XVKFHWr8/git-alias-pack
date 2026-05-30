@@ -1,0 +1,40 @@
+# Git alias fragment. Include it from ~/.gitconfig with:
+#   [include]
+#       path = /path/to/repository/git/aliases.gitconfig
+[alias]
+    st = status --short --branch
+    co = checkout
+    sw = switch
+    br = branch --sort=-committerdate --format='%(refname:short) %(committerdate:short)'
+    lg = log --graph --abbrev-commit --decorate --date=short --format='%C(auto)%h %ad %d %s'
+    ll = log --oneline --decorate -20
+    last = log -1 --stat
+    who = shortlog --summary --numbered
+    unstage = restore --staged
+    discard = restore
+    amend = commit --amend --no-edit
+    wip = commit --all --message wip
+    fixup = commit --fixup
+    squash = commit --squash
+    rb = rebase --interactive --autosquash
+    rc = rebase --continue
+    ra = rebase --abort
+    pushf = push --force-with-lease
+    sync = pull --rebase --autostash
+    tags = tag --sort=-creatordate
+    branches = for-each-ref --sort=-committerdate --format='%(refname:short)' refs/heads/
+[push]
+    default = current
+    followTags = true
+[fetch]
+    prune = true
+    pruneTags = true
+[rebase]
+    autosquash = true
+    autostash = true
+[rerere]
+    enabled = true
+[init]
+    defaultBranch = main
+[help]
+    autocorrect = 1
