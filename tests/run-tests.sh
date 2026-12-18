@@ -58,6 +58,9 @@ result=$(run_guard "refs/heads/main bbb refs/heads/main aaa" 0)
 result=$(run_guard "refs/heads/main aaa refs/heads/main bbb" 1)
 [[ $result == 1 ]] && ok "forced update refused" || bad "forced update refused"
 
+result=$(run_guard "refs/heads/main aaa refs/heads/main bbb" 1 1)
+[[ $result == 0 ]] && ok "override allows once" || bad "override allows once"
+
 result=$(run_guard "refs/heads/topic aaa refs/heads/topic bbb" 1)
 [[ $result == 0 ]] && ok "unprotected ref allowed" || bad "unprotected ref allowed"
 
